@@ -109,3 +109,120 @@ body {
 .nav-list a:focus-visible {
   color: var(--green);
 }
+
+/* ---------- Header: a two by two grid ----------
+   Row 1: search bar and the user. Row 2: greeting and the buttons. */
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1.25rem 3rem;
+  padding: 1rem 2.5rem 1.25rem;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.search {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+
+.search label {
+  display: grid;          /* removes the gap under the inline svg */
+}
+
+.search input {
+  font: inherit;
+  color: inherit;
+  padding: 0.4rem 1rem;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.search input:focus {
+  outline: 2px solid var(--green);
+}
+
+.user,
+.greeting {
+  display: grid;
+  grid-auto-flow: column;   /* children line up in a row, one new column each */
+  align-items: center;
+  justify-content: start;
+  gap: 1.25rem;
+}
+
+.user-name {
+  font-weight: 700;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;      /* the grid way to centre one thing */
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.avatar.large {
+  width: 4rem;
+  height: 4rem;
+  font-size: 1.4rem;
+}
+
+.hello {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.who {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.actions button {
+  font: inherit;
+  font-weight: 700;
+  padding: 0.5rem 1.75rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.actions button:hover {
+  filter: brightness(1.15);
+}
+
+.icon-button {
+  display: grid;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Hidden from the eye, still read out by a screen reader. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
