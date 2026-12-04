@@ -50,3 +50,62 @@ body {
   outline-offset: -4px;
   padding: 1rem;
 }
+
+/* ---------- Sidebar: a grid of brand and navigation ---------- */
+
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: currentColor;      /* icons take the colour of the text around them */
+}
+
+.sidebar {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 2.5rem;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+}
+
+/* Each row is its own small grid: a fixed icon column, then the label. */
+.brand,
+.nav-list a {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  color: inherit;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.brand {
+  font-size: 1.5rem;
+  color: var(--green);
+}
+
+.brand .icon {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.nav-list {
+  display: grid;
+  gap: 1.1rem;
+  padding: 0;
+  list-style: none;
+  font-size: 1.1rem;
+}
+
+.nav-list + .nav-list {
+  margin-top: 3rem;
+}
+
+.nav-list .icon {
+  justify-self: center;
+}
+
+.nav-list a:hover,
+.nav-list a:focus-visible {
+  color: var(--green);
+}
