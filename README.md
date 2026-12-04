@@ -2,6 +2,8 @@
 
 The Admin Dashboard project from [The Odin Project](https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-admin-dashboard), the last project of Intermediate HTML and CSS. A dashboard page laid out with CSS Grid.
 
+![The admin dashboard with a sidebar, a header and project cards](docs/screenshot.jpg)
+
 **Live:** https://gtdae.github.io/odin-admin-dashboard/
 
 The course's design is a light blue dashboard of made-up projects. Mine keeps that layout and shows **my own Odin Project work**: the six cards are the six projects I have built so far, each with its real commit count and working links to the repo and the live site.
