@@ -41,14 +41,8 @@ body {
   grid-row: 1 / 3;
 }
 
-/* Temporary outlines so the three areas can be seen while the grid is built.
-   The lesson suggests this. They come out in a later step. */
-.sidebar,
-.header,
-.content {
-  outline: 2px dashed var(--green);
-  outline-offset: -4px;
-  padding: 1rem;
+.sidebar {
+  padding: 1.5rem 1.25rem;
 }
 
 /* ---------- Sidebar: a grid of brand and navigation ---------- */
@@ -225,4 +219,128 @@ body {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* ---------- Main content: projects on the left, two panels on the right ---------- */
+
+.content {
+  display: grid;
+  grid-template-columns: 1fr 18rem;
+  grid-template-rows: auto 1fr;
+  gap: var(--gap);
+  align-items: start;
+  padding: var(--gap);
+}
+
+/* Projects take the first column and both rows. The two panels stack beside them. */
+.projects {
+  grid-row: 1 / 3;
+}
+
+.content h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+/* As many card columns as fit at 17rem or wider. This is what lets the
+   projects area shrink and grow with the window without a media query. */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: var(--gap);
+}
+
+.card,
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.4);
+}
+
+/* Each card is a grid too: title, text that takes the spare height, footer.
+   The 1fr row is what pins every footer to the bottom of its card. */
+.card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.4rem;
+  min-height: 12rem;
+  padding: 1.5rem;
+  border-left: 6px solid var(--green);
+}
+
+.card h3 {
+  font-size: 1.1rem;
+}
+
+.card p,
+.notice p,
+.trend-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.card-footer {
+  display: grid;
+  grid-template-columns: 1fr repeat(3, auto);
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.commits {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.card-footer a {
+  display: grid;
+  color: var(--text);
+}
+
+.card-footer a:hover,
+.card-footer a:focus-visible,
+.trend-list a:hover {
+  color: var(--green);
+}
+
+.panel {
+  padding: 1.25rem 1.5rem;
+}
+
+.notice + .notice {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.notice h3 {
+  font-size: 0.9rem;
+}
+
+.trend-list {
+  display: grid;
+  gap: 1.1rem;
+  list-style: none;
+}
+
+/* Avatar down both rows on the left, name and note stacked on the right. */
+.trend-list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.75rem;
+  align-items: center;
+}
+
+.trend-list .avatar {
+  grid-row: 1 / 3;
+  background: var(--raised);
+  color: var(--green);
+  border: 1px solid var(--green);
+}
+
+.trend-list a {
+  color: inherit;
+  text-decoration: none;
+  font-size: 0.9rem;
 }
