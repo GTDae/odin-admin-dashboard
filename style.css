@@ -247,7 +247,7 @@ body {
    projects area shrink and grow with the window without a media query. */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
   gap: var(--gap);
 }
 
@@ -343,4 +343,70 @@ body {
   color: inherit;
   text-decoration: none;
   font-size: 0.9rem;
+}
+
+/* ---------- Narrower windows ----------
+   The course's design is a desktop page and the brief does not ask for more.
+   These two steps only stop the page running off the side of a small window. */
+
+/* Grid children refuse to shrink below their content unless told they may. */
+.header,
+.content,
+.projects {
+  min-width: 0;
+}
+
+/* Up to about 1020px: a tighter header, so the three buttons still fit. */
+@media (max-width: 64rem) {
+  .header {
+    gap: 1rem 1.5rem;
+    padding-inline: 1.5rem;
+  }
+
+  .actions {
+    gap: 0.6rem;
+  }
+
+  .actions button {
+    padding-inline: 1rem;
+  }
+}
+
+/* Up to about 900px: the sidebar becomes a block above the page,
+   and the header stacks into one column. */
+@media (max-width: 56rem) {
+  body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .sidebar {
+    grid-row: auto;
+    gap: 1.25rem;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-list {
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  }
+
+  .nav-list + .nav-list {
+    margin-top: 1.25rem;
+  }
+
+  .header {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Up to about 640px: the two panels move under the projects. */
+@media (max-width: 40rem) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+
+  .projects {
+    grid-row: auto;
+  }
 }
